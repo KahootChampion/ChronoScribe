@@ -3,10 +3,18 @@ import { parseHourEstimate, parseMinuteEstimate } from "./parser.mjs";
 import { addMinutes, addHours, convertDateToTime } from "./timeUtils.mjs";
 
 // List of {description, timeEstimate, fromTime, toTime }
-function generateTimeEntries(userInput) {
+function generateTimeEntries(userInput, date) {
   const timeEntries = [];
-  let calculatedDate = new Date();
-  calculatedDate.setHours(14, 30, 0, 0);
+
+  if (!date) {
+    throw new Error("the date must be provided to generate time entries");
+  }
+
+  if (!(date instanceof Date)) {
+    throw new Error("A valid date object must be provided");
+  }
+
+  let calculatedDate = new Date(date);
 
   for (const { description, timeEstimate } of parseUserInput(userInput)) {
     const timeEntry = {};
